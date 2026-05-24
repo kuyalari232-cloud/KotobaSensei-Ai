@@ -1,0 +1,90 @@
+[
+  {
+    "id": "conv-1779580953965",
+    "title": "Latihan: halo",
+    "createdAt": "2026-05-24T00:02:33.965Z",
+    "messages": [
+      {
+        "id": "msg-1779581289985-u",
+        "role": "user",
+        "type": "text",
+        "content": "halo",
+        "audioUrl": null,
+        "timestamp": "2026-05-24T00:08:09.985Z"
+      },
+      {
+        "id": "msg-1779581289985-m",
+        "role": "model",
+        "content": "こんにちは！日本語で何か言ってみましょうか？",
+        "romaji": "Konnichiwa! Nihongo de nanika ittemimashō ka?",
+        "indonesian": "Halo! Mau coba katakan sesuatu dalam bahasa Jepang?",
+        "feedback": {
+          "isCorrect": true,
+          "correctedSentence": "",
+          "explanation": "Halo! Tidak ada kesalahan di sini karena kamu hanya menyapa dalam bahasa Indonesia. Yuk, kita coba buat kalimat dalam bahasa Jepang! Apa yang ingin kamu pelajari hari ini?",
+          "grammarPoints": [],
+          "correctedSentenceRomaji": ""
+        },
+        "timestamp": "2026-05-24T00:08:09.985Z"
+      }
+    ]
+  },
+  {
+    "id": "conv-1779580589785",
+    "title": "Latihan: こんにちは",
+    "createdAt": "2026-05-23T23:56:29.785Z",
+    "messages": [
+      {
+        "id": "msg-1779581270059-u",
+        "role": "user",
+        "type": "text",
+        "content": "こんにちは",
+        "audioUrl": null,
+        "timestamp": "2026-05-24T00:07:50.059Z"
+      },
+      {
+        "id": "msg-1779581270060-m",
+        "role": "model",
+        "content": "こんにちは！元気ですか？今日はどんなことを話しましょうか？何か日本のことについて質問がありますか、それとも文章を作って練習してみますか？",
+        "romaji": "Konnichiwa! Genki desu ka? Kyō wa donna koto o hanashimashō ka? Nani ka Nihon no koto ni tsuite shitsumon ga arimasu ka, soretomo bunshō o tsukutte renshū shitemimasu ka?",
+        "indonesian": "Halo! Apa kabar? Hari ini kita mau bicara apa ya? Ada pertanyaan tentang Jepang atau mau coba berlatih membuat kalimat?",
+        "feedback": {
+          "isCorrect": true,
+          "correctedSentence": "",
+          "explanation": "Halo! Bagus sekali, 'こんにちは' (Konnichiwa) adalah sapaan yang sempurna dan sopan dalam bahasa Jepang! Tidak ada kesalahan sama sekali.",
+          "grammarPoints": [
+            "あいさつ (aisatsu) - Salam"
+          ],
+          "correctedSentenceRomaji": ""
+        },
+        "timestamp": "2026-05-24T00:07:50.060Z"
+      },
+      {
+        "id": "msg-1779581361171-u",
+        "role": "user",
+        "type": "text",
+        "content": "sumimasen",
+        "audioUrl": null,
+        "timestamp": "2026-05-24T00:09:21.171Z"
+      },
+      {
+        "id": "msg-1779581361171-m",
+        "role": "model",
+        "content": "はい、どうしましたか？何か質問ですか？",
+        "romaji": "Hai, dō shimashita ka? Nani ka shitsumon desu ka?",
+        "indonesian": "Ya, ada apa? Apakah ada pertanyaan?",
+        "feedback": {
+          "isCorrect": true,
+          "correctedSentence": "",
+          "explanation": "Bagus sekali! \"Sumimasen\" adalah ekspresi yang sangat umum dan benar dalam bahasa Jepang. Bisa berarti \"permisi\", \"maaf\", atau bahkan \"terima kasih\" (saat merasa merepotkan orang lain). Kamu menggunakannya dengan tepat di sini.",
+          "grammarPoints": [
+            "挨拶 (Aisatsu)",
+            "日常会話 (Nichijou Kaiwa)"
+          ],
+          "correctedSentenceRomaji": ""
+        },
+        "timestamp": "2026-05-24T00:09:21.171Z"
+      }
+    ]
+  }
+]

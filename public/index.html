@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KotobaSensei (言葉先生) - Latihan Kalimat Bahasa Jepang</title>
+  <!-- Google Fonts: Inter untuk teks latin, Noto Sans JP untuk aksara Jepang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+          <a href="/" class="brand" title="Kembali ke Beranda">
+            <span class="brand-emoji">🌸</span>
+            <div class="brand-text">
+              <h1>KotobaSensei</h1>
+              <span class="brand-sub">言葉先生</span>
+            </div>
+          </a>
+        <button id="new-chat-btn" class="btn btn-primary btn-new-chat" title="Mulai Percakapan Baru">
+          <i class="fa-solid fa-plus"></i> Baru
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <h3 class="sidebar-title">Riwayat Latihan</h3>
+        <div id="conversations-list" class="conversations-list">
+          <!-- Daftar percakapan akan dimuat di sini secara dinamis -->
+          <div class="list-empty">Belum ada percakapan.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="tutor-info">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="KotobaSensei AI" class="avatar">
+          <div class="tutor-details">
+            <span class="tutor-name">KotobaSensei AI</span>
+            <span class="tutor-status"><i class="fa-solid fa-circle status-online"></i> Aktif</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay untuk mobile sidebar drawer -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Area Chat Utama -->
+    <main class="chat-area">
+      <!-- Header Area Chat -->
+      <header class="chat-header" id="chat-header" style="display: none;">
+        <div class="active-chat-info">
+          <h2 id="active-chat-title">Memuat...</h2>
+          <span class="active-chat-subtitle">Latihan membuat kalimat bahasa Jepang</span>
+        </div>
+        <div class="chat-actions">
+          <button id="delete-current-chat-btn" class="btn btn-icon" title="Hapus Percakapan Ini">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+          <button id="hamburger-btn" class="btn btn-icon hamburger-btn" title="Riwayat Percakapan">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Container Percakapan -->
+      <div class="messages-container" id="messages-container">
+        <div class="chat-bg-emojis" aria-hidden="true">
+          <span class="bg-emoji emoji-flag">🇯🇵</span>
+          <span class="bg-emoji emoji-sakura">🌸</span>
+          <span class="bg-emoji emoji-books">📚</span>
+          <span class="bg-emoji emoji-smile">😊</span>
+          <span class="bg-emoji emoji-sakura2">🌸</span>
+        </div>
+        <!-- Tampilan Awal / Welcome Screen (jika belum ada chat aktif) -->
+        <div class="welcome-screen" id="welcome-screen">
+          <button id="hamburger-btn-welcome" class="btn btn-icon hamburger-btn" title="Riwayat Percakapan">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="welcome-badge">🇯🇵 BELAJAR NIHONGO</div>
+          <h1 class="welcome-title">Selamat Datang di <span>KotobaSensei</span></h1>
+          <p class="welcome-desc">Asah kemampuan menulis dan berbicara bahasa Jepang Anda. Tulis kalimat atau kirim rekaman suara (voice note) dalam bahasa Jepang, dan saya akan mengoreksi tata bahasa Anda secara detail!</p>
+          
+          <div class="welcome-steps">
+            <div class="step-card">
+              <div class="step-icon"><i class="fa-solid fa-pen-nib"></i></div>
+              <h3>1. Tulis atau Ucapkan</h3>
+              <p>Ketik kalimat Jepang Anda, atau tekan ikon mikrofon untuk mengirim rekaman suara.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h3>2. Analisis & Koreksi</h3>
+              <p>Dapatkan koreksi tata bahasa, penggunaan partikel, kosakata, dan saran kalimat alami.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-icon"><i class="fa-solid fa-volume-high"></i></div>
+              <h3>3. Dengarkan & Latih</h3>
+              <p>Dengarkan pelafalan asli bahasa Jepang dengan mengklik ikon suara pada respons.</p>
+            </div>
+          </div>
+
+          <div class="suggestions-section">
+            <h4>Ide kalimat untuk dicoba:</h4>
+            <div class="suggestions-grid">
+              <button class="suggestion-chip">私は寿司を食べたいです (Saya ingin makan sushi)</button>
+              <button class="suggestion-chip">明日、日本語を勉強しました (Kemarin saya belajar bahasa Jepang - coba lihat koreksi waktunya!)</button>
+              <button class="suggestion-chip">猫が部屋を走っています (Kucing sedang berlari di kamar)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="input-container" id="input-container">
+        <!-- Container visualisasi rekaman -->
+        <div class="recording-overlay" id="recording-overlay" style="display: none;">
+          <div class="recording-wave-wrapper">
+            <canvas id="visualizer-canvas" class="visualizer-canvas"></canvas>
+          </div>
+          <span class="recording-timer" id="recording-timer">00:00</span>
+          <span class="recording-status">Sedang merekam suara Anda...</span>
+          <div class="recording-actions">
+            <button id="send-record-btn" class="btn btn-primary btn-send-record" title="Kirim Rekaman">
+              <i class="fa-solid fa-paper-plane"></i> Kirim
+            </button>
+            <button id="cancel-record-btn" class="btn btn-secondary btn-cancel-record" title="Batal Rekam">
+              <i class="fa-solid fa-xmark"></i> Batal
+            </button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <button type="button" id="record-btn" class="btn btn-icon btn-record" title="Kirim Voice Note">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          
+          <input type="text" id="message-input" placeholder="Tulis kalimat bahasa Jepang Anda di sini..." autocomplete="off">
+          
+          <button type="submit" id="send-btn" class="btn btn-primary btn-send" title="Kirim Pesan">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification untuk Pesan Sukses/Error -->
+  <div id="toast" class="toast"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
